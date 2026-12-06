@@ -1,0 +1,16 @@
+node_modules
+dist
+.env
+.env.local
+.env.*.local
+*.log
+.DS_Store
+coverage
+
+# Local Supabase CLI state and editor backups
+supabase/.temp/
+*.backup
+*.before-*
+*.pre-*
+*.index-before-*
+*.tsbuildinfo
