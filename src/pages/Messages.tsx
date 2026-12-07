@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowLeftRight, Ban, Check, CheckCheck, CheckCircle2, Clock, Copy, Flag, Hourglass, Layers, MessageSquareMore, MoreHorizontal, Phone, Video, Search, SendHorizontal, User, UserPlus, X, Paperclip, Download, FileText } from 'lucide-react';
+import { ArrowLeft, ArrowLeftRight, Ban, Check, CheckCheck, CheckCircle2, Clock, Flag, Hourglass, Layers, MessageSquareMore, MoreHorizontal, Phone, Video, Search, SendHorizontal, User, UserPlus, X, Paperclip, Download, FileText } from 'lucide-react';
 import { useMe } from '@/hooks/useAuth';
 import { useBadges } from '@/hooks/useBadges';
 import { useToast } from '@/components/ui/Toast';
@@ -703,12 +703,6 @@ function ChatPane({ conv, onBack, onChanged }: { conv: ConversationRow; onBack: 
                                 : 'Seen'
                               : 'Sent'}
                           </span>}
-                          {m.body !== '[Attachment]' && <Menu label="Message actions" trigger={<MoreHorizontal className="h-4 w-4" />} items={[
-                            { label: 'Copy message', icon: <Copy className="h-4 w-4" />, onClick: async () => {
-                              try { await navigator.clipboard.writeText(m.body); toast('Message copied'); }
-                              catch { toast('Could not copy this message.', 'error'); }
-                            } },
-                          ]} />}
                         </div>
                       </div>
                     </div>
